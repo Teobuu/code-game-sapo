@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Farm Catcher - Sapo Gamification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <div id="ui-home" class="screen active glass-panel">
+            <div class="logo">Farm Catcher 🌿</div>
+            <p>Hứng Rau Sạch - Săn Voucher</p>
+            <button id="btn-play" class="btn-primary glow">CHƠI NGAY</button>
+            <div class="home-stats">
+                <span>Lượt chơi: <b id="play-turns">1</b></span>
+                <span class="text-sm">Reset vào 00:00</span>
+            </div>
+            <div class="action-links">
+                <a href="#" id="btn-leaderboard">Bảng Xếp Hạng</a> | <a href="#" id="btn-history">Voucher của tôi</a>
+            </div>
+        </div>
+
+        <div id="ui-hud" class="screen">
+            <div class="hud-top">
+                <div class="score-board">Điểm: <span id="score">0</span></div>
+                <div class="timer">⏳ <span id="time">60</span>s</div>
+            </div>
+            <div class="combo-bar">
+                <div id="combo-fill"></div>
+                <span id="combo-text"></span>
+            </div>
+        </div>
+
+        <div id="ui-gamble" class="screen glass-panel" style="z-index: 15;">
+            <h2 style="color: var(--secondary); margin-bottom: 10px;">🎰 VÒNG QUAY NHÂN PHẨM!</h2>
+            <p>Bạn đã trụ được 30 giây!<br>Dám cược toàn bộ điểm để <b>X2</b> không?</p>
+            
+            <div class="slot-machine">
+                <div class="slot" id="slot-1">?</div>
+                <div class="slot" id="slot-2">?</div>
+                <div class="slot" id="slot-3">?</div>
+            </div>
+            
+            <p id="gamble-msg" style="margin: 10px 0; font-size: 1.1rem; font-weight: bold; min-height: 25px;"></p>
+            
+            <div id="gamble-actions" style="width: 100%;">
+                <button id="btn-gamble-yes" class="btn-primary" style="background: linear-gradient(45deg, #FF9800, #F44336); margin-bottom: 10px;">Chơi tới bến (All in)!</button>
+                <button id="btn-gamble-no" class="btn-secondary" style="background: #95a5a6;">Thôi, sợ lắm (Bỏ qua)</button>
+            </div>
+            <button id="btn-gamble-continue" class="btn-primary" style="display: none; width: 100%;">Tiếp tục chơi</button>
+        </div>
+
+        <div id="ui-gameover" class="screen glass-panel" style="z-index: 20;">
+            <h2>Kết Thúc!</h2>
+            <div class="final-score">Điểm của bạn: <span id="final-score-val">0</span></div>
+            <div id="fomo-message" class="fomo-box"></div>
+            <div class="voucher-box" id="voucher-box" style="display: none;">
+                Mã của bạn: <strong id="voucher-code">FARM20</strong>
+                <span class="countdown">Hết hạn sau: 15:00</span>
+            </div>
+            <button id="btn-checkout" class="btn-primary pulse">MUA HÀNG NGAY</button>
+            <button id="btn-share" class="btn-secondary">Chia sẻ (+1 Lượt)</button>
+            <button id="btn-replay" class="btn-text">Chơi lại</button>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
